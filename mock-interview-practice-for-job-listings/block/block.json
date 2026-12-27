@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mipjl/practice",
+	"version": "1.0.0",
+	"title": "Mock interview practice",
+	"category": "widgets",
+	"icon": "microphone",
+	"description": "A button that opens interview questions to answer out loud: for the job on this page, for a field of work, or your own.",
+	"keywords": [ "interview", "job", "career" ],
+	"textdomain": "mock-interview-practice-for-job-listings",
+	"attributes": {
+		"label": { "type": "string", "default": "" },
+		"field": { "type": "string", "default": "" },
+		"questions": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": true, "spacing": { "margin": true } },
+	"editorScript": "mipjl-block",
+	"style": "mipjl"
+}

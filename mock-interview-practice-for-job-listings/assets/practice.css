@@ -1,0 +1,21 @@
+.mipjl {
+	margin-block: 1.75em;
+	clear: both;
+}
+
+.mipjl-button {
+	cursor: pointer;
+}
+
+.mipjl-place {
+	margin-block-start: 1em;
+}
+
+.mipjl-place iframe {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: 640px;
+	border: 0;
+	border-radius: 12px;
+}
