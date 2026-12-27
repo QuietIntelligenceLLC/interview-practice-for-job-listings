@@ -27,7 +27,7 @@ function mipjl_options() {
 		is_array( $saved ) ? $saved : array(),
 		array(
 			'types' => mipjl_known_types(),
-			'label' => __( 'Practice the interview for this job', 'mock-interview-practice-for-job-listings' ),
+			'label' => __( 'Practice the interview for this job', 'mock-interview-practice-by-interviewwhisperer' ),
 			'look'  => 'light',
 		)
 	);
@@ -55,7 +55,7 @@ function mipjl_register() {
 		MIPJL_VERSION,
 		true
 	);
-	wp_set_script_translations( 'mipjl-block', 'mock-interview-practice-for-job-listings' );
+	wp_set_script_translations( 'mipjl-block', 'mock-interview-practice-by-interviewwhisperer' );
 	register_block_type( dirname( MIPJL_FILE ) . '/block', array( 'render_callback' => 'mipjl_render_block' ) );
 }
 

@@ -20,9 +20,9 @@ function mipjl_register_settings() {
 		)
 	);
 	add_settings_section( 'mipjl_main', '', '__return_false', 'mipjl' );
-	add_settings_field( 'mipjl_types', __( 'Show the button under', 'mock-interview-practice-for-job-listings' ), 'mipjl_field_types', 'mipjl', 'mipjl_main' );
-	add_settings_field( 'mipjl_label', __( 'Words on the button', 'mock-interview-practice-for-job-listings' ), 'mipjl_field_label', 'mipjl', 'mipjl_main', array( 'label_for' => 'mipjl_label' ) );
-	add_settings_field( 'mipjl_look', __( 'Look of the practice', 'mock-interview-practice-for-job-listings' ), 'mipjl_field_look', 'mipjl', 'mipjl_main' );
+	add_settings_field( 'mipjl_types', __( 'Show the button under', 'mock-interview-practice-by-interviewwhisperer' ), 'mipjl_field_types', 'mipjl', 'mipjl_main' );
+	add_settings_field( 'mipjl_label', __( 'Words on the button', 'mock-interview-practice-by-interviewwhisperer' ), 'mipjl_field_label', 'mipjl', 'mipjl_main', array( 'label_for' => 'mipjl_label' ) );
+	add_settings_field( 'mipjl_look', __( 'Look of the practice', 'mock-interview-practice-by-interviewwhisperer' ), 'mipjl_field_look', 'mipjl', 'mipjl_main' );
 }
 
 /**
@@ -37,7 +37,7 @@ function mipjl_clean_options( $input ) {
 	$label = isset( $input['label'] ) ? mb_substr( sanitize_text_field( $input['label'] ), 0, 80 ) : '';
 	return array(
 		'types' => array_values( array_filter( $types, 'post_type_exists' ) ),
-		'label' => '' !== $label ? $label : __( 'Practice the interview for this job', 'mock-interview-practice-for-job-listings' ),
+		'label' => '' !== $label ? $label : __( 'Practice the interview for this job', 'mock-interview-practice-by-interviewwhisperer' ),
 		'look'  => isset( $input['look'] ) && 'dark' === $input['look'] ? 'dark' : 'light',
 	);
 }
@@ -47,8 +47,8 @@ function mipjl_clean_options( $input ) {
  */
 function mipjl_add_settings_page() {
 	add_options_page(
-		__( 'Mock Interview Practice', 'mock-interview-practice-for-job-listings' ),
-		__( 'Interview Practice', 'mock-interview-practice-for-job-listings' ),
+		__( 'Mock Interview Practice', 'mock-interview-practice-by-interviewwhisperer' ),
+		__( 'Interview Practice', 'mock-interview-practice-by-interviewwhisperer' ),
 		'manage_options',
 		'mipjl',
 		'mipjl_settings_page'
@@ -62,7 +62,7 @@ function mipjl_add_settings_page() {
  * @return string[]
  */
 function mipjl_settings_link( $links ) {
-	array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'options-general.php?page=mipjl' ) ), esc_html__( 'Settings', 'mock-interview-practice-for-job-listings' ) ) );
+	array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'options-general.php?page=mipjl' ) ), esc_html__( 'Settings', 'mock-interview-practice-by-interviewwhisperer' ) ) );
 	return $links;
 }
 
@@ -84,9 +84,9 @@ function mipjl_field_types() {
 	}
 	echo '</fieldset><p class="description">';
 	if ( ! $known ) {
-		esc_html_e( 'No job plugin found. Tick the type that holds your jobs, or put the block "Mock interview practice" on any page.', 'mock-interview-practice-for-job-listings' );
+		esc_html_e( 'No job plugin found. Tick the type that holds your jobs, or put the block "Mock interview practice" on any page.', 'mock-interview-practice-by-interviewwhisperer' );
 	} else {
-		esc_html_e( 'The button stands at the end of each listing. On any other page, use the block "Mock interview practice" or the shortcode [mock_interview_practice].', 'mock-interview-practice-for-job-listings' );
+		esc_html_e( 'The button stands at the end of each listing. On any other page, use the block "Mock interview practice" or the shortcode [mock_interview_practice].', 'mock-interview-practice-by-interviewwhisperer' );
 	}
 	echo '</p>';
 }
@@ -103,8 +103,8 @@ function mipjl_field_label() {
  */
 function mipjl_field_look() {
 	$looks = array(
-		'light' => __( 'Light', 'mock-interview-practice-for-job-listings' ),
-		'dark'  => __( 'Dark', 'mock-interview-practice-for-job-listings' ),
+		'light' => __( 'Light', 'mock-interview-practice-by-interviewwhisperer' ),
+		'dark'  => __( 'Dark', 'mock-interview-practice-by-interviewwhisperer' ),
 	);
 	foreach ( $looks as $look => $name ) {
 		printf(
@@ -126,7 +126,7 @@ function mipjl_settings_page() {
 	?>
 	<div class="wrap">
 		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-		<p><?php esc_html_e( 'A visitor who presses the button gets the questions that this job ad brings up and answers them out loud. Nothing loads before the press.', 'mock-interview-practice-for-job-listings' ); ?></p>
+		<p><?php esc_html_e( 'A visitor who presses the button gets the questions that this job ad brings up and answers them out loud. Nothing loads before the press.', 'mock-interview-practice-by-interviewwhisperer' ); ?></p>
 		<form action="options.php" method="post">
 			<?php
 			settings_fields( 'mipjl' );
@@ -134,11 +134,11 @@ function mipjl_settings_page() {
 			submit_button();
 			?>
 		</form>
-		<h2><?php esc_html_e( 'What leaves the browser', 'mock-interview-practice-for-job-listings' ); ?></h2>
+		<h2><?php esc_html_e( 'What leaves the browser', 'mock-interview-practice-by-interviewwhisperer' ); ?></h2>
 		<p>
-			<?php esc_html_e( 'The practice page comes from interviewwhisperer.app, our free service, in a frame. The text of the job stays in the visitor\'s browser, and so do the answers. The visitor\'s own browser turns the voice into text. We count that a practice was started, without a name.', 'mock-interview-practice-for-job-listings' ); ?>
-			<a href="https://interviewwhisperer.app/privacy" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy', 'mock-interview-practice-for-job-listings' ); ?></a>,
-			<a href="https://interviewwhisperer.app/terms" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms', 'mock-interview-practice-for-job-listings' ); ?></a>
+			<?php esc_html_e( 'The practice page comes from interviewwhisperer.app, our free service, in a frame. The text of the job stays in the visitor\'s browser, and so do the answers. The visitor\'s own browser turns the voice into text. We count that a practice was started, without a name.', 'mock-interview-practice-by-interviewwhisperer' ); ?>
+			<a href="https://interviewwhisperer.app/privacy" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Privacy', 'mock-interview-practice-by-interviewwhisperer' ); ?></a>,
+			<a href="https://interviewwhisperer.app/terms" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Terms', 'mock-interview-practice-by-interviewwhisperer' ); ?></a>
 		</p>
 	</div>
 	<?php

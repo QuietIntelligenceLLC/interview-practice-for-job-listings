@@ -3,7 +3,7 @@
 
 	var el = element.createElement;
 	var __ = i18n.__;
-	var domain = 'mock-interview-practice-for-job-listings';
+	var domain = 'mock-interview-practice-by-interviewwhisperer';
 	var FIELDS = [
 		{ label: __( 'Any job', domain ), value: 'general' },
 		{ label: __( 'First job or internship', domain ), value: 'first-job' },

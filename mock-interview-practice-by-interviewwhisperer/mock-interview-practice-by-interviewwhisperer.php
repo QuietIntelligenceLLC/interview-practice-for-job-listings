@@ -1,23 +1,23 @@
 <?php
 /**
- * Plugin Name:       Mock Interview Practice for Job Listings
+ * Plugin Name:       Mock Interview Practice by InterviewWhisperer
  * Plugin URI:        https://interviewwhisperer.app/interview-practice-for-job-boards
  * Description:       Adds a "Practice the interview" button to your job listings. Applicants see the questions that this job ad brings up and answer them out loud, in their browser.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Quiet Intelligence
  * Author URI:        https://interviewwhisperer.app
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       mock-interview-practice-for-job-listings
+ * Text Domain:       mock-interview-practice-by-interviewwhisperer
  *
  * @package MockInterviewPractice
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MIPJL_VERSION', '1.0.0' );
+define( 'MIPJL_VERSION', '1.0.1' );
 define( 'MIPJL_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/button.php';

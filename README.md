@@ -1,4 +1,4 @@
-# Mock Interview Practice for Job Listings
+# Mock Interview Practice by InterviewWhisperer
 
 A free WordPress plugin. It puts a button under each job listing: **Practice the interview for this job**. The applicant sees the questions that this very job ad brings up, each with the line that it comes from, and answers them out loud in the browser.
 
@@ -13,7 +13,7 @@ Try it on a made-up job: https://interviewwhisperer.app/interview-practice-for-j
 
 ## Install
 
-1. Download [mock-interview-practice-for-job-listings.zip](https://github.com/QuietIntelligenceLLC/interview-practice-for-job-listings/releases/latest/download/mock-interview-practice-for-job-listings.zip).
+1. Download [mock-interview-practice-by-interviewwhisperer.zip](https://github.com/QuietIntelligenceLLC/interview-practice-for-job-listings/releases/latest/download/mock-interview-practice-by-interviewwhisperer.zip).
 2. In your dashboard: Plugins, Add New, Upload Plugin.
 3. Open a job. The button is at the end. Settings, Interview Practice has the words, the look and the types of posts.
 
@@ -44,4 +44,4 @@ The practice page is our own free service at interviewwhisperer.app, in a frame.
 
 Quiet Intelligence, a small software company. We sell InterviewWhisperer, an app that shows answers during a real interview, and some employers forbid such help. The practice has no part of that app and no ad for it. The last line in the frame names us, with a link to our free mock interview.
 
-License: GPL-2.0-or-later. The plugin is in the folder `mock-interview-practice-for-job-listings`, as plain PHP and JavaScript with no build step. Something doesn't work with your theme or your job plugin? Open an issue with its name.
+License: GPL-2.0-or-later. The plugin is in the folder `mock-interview-practice-by-interviewwhisperer`, as plain PHP and JavaScript with no build step. Something doesn't work with your theme or your job plugin? Open an issue with its name.
